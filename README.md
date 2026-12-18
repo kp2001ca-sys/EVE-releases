@@ -16,6 +16,8 @@
 
 ---
 
+> 📖 **New to EVE?** Read the full **[User Guide](docs/USER_GUIDE.md)** — every feature explained with examples.
+
 ## Quick Install (Windows 10 / 11 x64)
 
 1. Click **[Download for Windows](https://github.com/kp2001ca-sys/EVE-releases/releases/latest)** and download **`EVE-Setup-*.exe`**.
