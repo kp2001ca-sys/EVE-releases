@@ -64,7 +64,7 @@ To open settings: click **`▼ VISOR` → `⚙ CONFIG`**, or right-click the tra
 
 | Step | Where | What to do |
 |---|---|---|
-| **1. Give EVE a brain** | Config → AI | **Option A — Gemini (cloud, smartest):** get a free API key at Google AI Studio and paste it into **API Key**. It's encrypted on your PC. **Option B — Local (offline, private):** install [Ollama](https://ollama.com), then set **AI Provider** to *Local* and pick a model: `qwen2.5:3b` (recommended), `llama3.2:1b` (fastest) or `qwen2.5:1.5b` (light). |
+| **1. Give EVE a brain** | Config → AI | **Option A — Gemini (cloud, smartest):** click **GET FREE KEY ↗** (Google AI Studio), paste the key into the **Gemini Neural Core** box and click **SAVE KEY**. The badge changes to **KEY SAVED (ENCRYPTED)**. Pick a model or click a preset (e.g. `gemini-flash-lite-latest`). **Option B — Local (offline, private):** install [Ollama](https://ollama.com), then set **AI Provider** to *Local* and pick a model: `qwen2.5:3b` (recommended), `llama3.2:1b` (fastest) or `qwen2.5:1.5b` (light). |
 | **2. Offline voice** | Config → Offline Voice (STT) | Pick **Parakeet V3** (~470 MB, fast) or **Whisper Base EN** (~150 MB, lightweight) and click **⬇ DOWNLOAD**. This enables offline speech recognition and global dictation. |
 | **3. Your location** | Config → Location | Search your city and pick it. Choose **°C or °F**. Used for weather and the daily briefing. |
 | **4. Name your assistant** | Config → Assistant Name | Default is "EVE". This is also the **wake word** ("Hey EVE"). |
@@ -161,7 +161,7 @@ Config → **Live Voice Mode** turns on natural back-and-forth conversation with
 
 ## 4.3 EVE's speaking voice
 
-When not in Live Voice, EVE speaks with a Windows neural voice. Config → **TTS Voice**: Aria (default), Ava, Jenny, Emma, Andrew, Ryan (British). Config → **TTS Rate** sets the speed.
+When not in Live Voice, EVE speaks with free Microsoft neural voices (no key needed, requires internet; falls back to the built-in Windows voice when offline). Config → **Voice — Neural TTS**: Aria (default), Ava, Jenny, Emma, Andrew, Ryan (British). Drag **Pace** to change speed and click **▶ TEST** to hear it.
 
 ## 4.4 Global dictation (type with your voice anywhere)
 
@@ -302,11 +302,11 @@ Reminders also appear in Config → **Reminders**.
 | **remove_calendar_event** | Delete a local event | "Remove the dentist appointment." |
 | **get_daily_briefing** | Today's events + reminders + emails in one go | "Give me my daily briefing." |
 
-**Sync your Google/Outlook calendar:** copy your calendar's secret **ICS link** (Google Calendar → Settings → your calendar → "Secret address in iCal format") into Config → **Calendar ICS URL**.
+**Sync your Google/Outlook calendar:** copy your calendar's secret **ICS link** (Google Calendar → Settings → your calendar → "Secret address in iCal format") into the **.ics calendar URL** box in Config and click **SYNC**.
 
 ## 5.9 Email (Gmail)
 
-**Setup:** in your Google Account create an **App Password** (Security → 2-Step Verification → App passwords). In Config → Email enter your Gmail address and that app password. It's encrypted on your PC. The status line confirms the connection.
+**Setup:** in your Google Account create an **App Password** (Security → 2-Step Verification → App passwords). In Config → **Gmail (IMAP + App Password)** enter your Gmail address and the 16-character app password, click **SAVE**, then **TEST**. It shows **GMAIL READY ✓** when connected. The password is encrypted on your PC.
 
 | Tool | What it does | Try saying |
 |---|---|---|
@@ -365,7 +365,7 @@ It **still always asks** before anything that **modifies, creates or deletes** s
 
 ## 6.4 Proactive watchdog
 
-Config → **Proactive Watchdog** lets EVE notice things and speak up on its own (for example, upcoming events or due reminders) instead of only responding when asked.
+Config → **Proactive System Watchdog (Battery / RAM / CPU / Events)** lets EVE speak up on its own when your battery is low, RAM or CPU usage is high, or an event is coming up, instead of only responding when asked.
 
 ## 6.5 What EVE can never touch
 
@@ -439,7 +439,7 @@ Config → **Launch at Login** or tray → **Start with Windows**.
 | Image Provider, Aspect Ratio, HF Space preset, Horde model, Cloudflare model, LoRA, steps | Image generation | Auto, 1:1 |
 | Hugging Face token, AI Horde key, Cloudflare Account ID & API token | Image service keys | — |
 
-> 📷 Screenshot placeholder: Config window
+<p align="center"><img src="images/config-window.jpg" alt="EVE Config window" width="480" /></p>
 
 ## 8.2 Keyboard shortcuts
 
