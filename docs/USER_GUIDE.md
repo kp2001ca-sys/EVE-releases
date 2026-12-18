@@ -113,16 +113,14 @@ EVE never steals focus from the app you're working in when it changes layers.
 - **Expressive eyes** react while EVE listens, thinks and talks.
 - **Media controls** for whatever is playing.
 - **Drag-and-drop file reading:** drop a file onto the notch and ask about it.
-- **Cinema Nap** (Config → **Notch Cinema Nap**): the notch hides itself automatically while you watch a full-screen video, and comes back afterward.
+- **Cinema Nap** (Config → **CINEMA NAP**): the notch tucks away during video playback (YouTube, Netflix, VLC…) and springs back with a spark burst the moment you move the mouse. Music apps never trigger it.
 - **Liquid Portal** animation when the notch opens and closes.
 
 ## 2.2 Focus Mode orb styles
 
-Config → **Focus Orb Style**:
-- **Particle Matrix** — flying silver dots (default)
-- **Obsidian Ferrofluid** — glossy liquid metal
-
-Config → **Focus Orb Jelly** adds a wobbly, jelly-like motion to the orb.
+Config → **Focus Orb (Fullscreen)** lets you pick both **Style** and **Form** (changes apply instantly while focused):
+- **Style:** **Particle Matrix** (flying silver dots, default) or **Obsidian Ferrofluid** (glossy liquid metal)
+- **Form:** e.g. **Spiky Ferrofluid Crown** and other orb shapes
 
 ---
 
@@ -140,7 +138,7 @@ Config → **Focus Orb Jelly** adds a wobbly, jelly-like motion to the orb.
 
 **Themes** (Config → theme buttons): **Liquid Glass**, **Overlay**, **Light**, **Dark**.
 
-**Layout editor** (Config → **Edit Layout**): drag HUD panels where you want them; the layout is saved.
+**Layout editor** (Config → **HUD Layout** → **✥ EDIT LAYOUT**): move and resize every panel and the orb anywhere on the desktop; positions save automatically across restarts. Click **RESET** to restore the default layout.
 
 ---
 
@@ -150,7 +148,7 @@ Config → **Focus Orb Jelly** adds a wobbly, jelly-like motion to the orb.
 
 | Method | How |
 |---|---|
-| **Wake word** | Turn on Config → **Voice Wake**. Say **"EVE"** or **"Hey EVE"** (or your custom name). Runs locally using Windows speech; no audio leaves your PC for the wake word. |
+| **Wake word** | Turn on Config → **HANDS-FREE WAKE**. Say **"EVE"** or **"Hey EVE"** (or rename EVE using **SET NAME** or the quick chips: Jarvis, Friday, Edith, Nova, Ultron). Runs locally using Windows speech; no audio leaves your PC for the wake word. |
 | **Click the orb** | Click EVE's orb to start listening |
 | **Type** | Use the Ask box (`Ctrl + Alt + G` jumps there) |
 | **Drop a file** | Drop it on the notch/HUD and ask about it |
@@ -394,7 +392,10 @@ To connect an MCP-capable app, point it at EVE's bundled server: `<EVE install f
 
 ## 7.2 Automation rules
 
-EVE can store automation rules that react to events (configured through conversation, e.g. "when I open Zoom, mute my music").
+Config → **Automations — Trigger / Action** lets you run an action automatically whenever a specific app opens:
+1. Enter the **App** name (e.g. `chrome`, `spotify`).
+2. Choose the action (e.g. **THEN OPEN SITE**), enter the **URL** (e.g. `https://youtube.com/`), and pick the **Browser** (or Default).
+3. Click **SAVE RULE**.
 
 ## 7.3 Launch at login
 
@@ -404,43 +405,48 @@ Config → **Launch at Login** or tray → **Start with Windows**.
 
 # Part 8 — Reference
 
-## 8.1 Every Config setting
+## 8.1 Every Config setting (top to bottom)
 
-| Setting | What it does | Default |
+Open with **`▼ VISOR` → `⚙ CONFIG`** (or tray → **Settings…**). Close with **CLOSE ×** or `Esc`.
+
+<p align="center">
+  <img src="images/config-window.jpg" alt="Config window — part 1" width="32%" />
+  <img src="images/config-window-2.jpg" alt="Config window — part 2" width="32%" />
+  <img src="images/config-window-3.png" alt="Config window — part 3" width="32%" />
+</p>
+
+| Section | Setting / control | What it does |
 |---|---|---|
-| Assistant Name | EVE's name and wake word | EVE |
-| AI Provider | Gemini (cloud) or Local (Ollama) | Gemini |
-| API Key | Your Gemini key (encrypted) | — |
-| Gemini Model | Which Gemini model to use | Recommended model |
-| Local Model | Ollama model | qwen2.5:3b |
-| Ollama URL | Where Ollama runs | Local default |
-| Location / Units | Weather location, °C/°F | — / °C |
-| Voice Wake | "Hey EVE" wake word | Off |
-| TTS Voice / TTS Rate | Speaking voice and speed | Aria / normal |
-| Live Voice Mode / Live Voice | Real-time conversation and its voice | Off / Aoede |
-| Offline Voice (STT) Model | Parakeet V3 or Whisper Base EN | — |
-| Dictation | Enable `Ctrl+Alt+D` dictation | Off |
-| Theme | Liquid Glass / Overlay / Light / Dark | — |
-| Edit Layout | Rearrange HUD panels | — |
-| Pin EVE Only | Pin as Notch instead of full HUD | Off |
-| Notch Cinema Nap | Hide notch during videos | — |
-| Focus Orb Style / Jelly | Orb look in Focus Mode | Particle Matrix / Off |
-| EVE Pointer | Enable the on-screen pointer | — |
-| Pointer Pace | Balanced / Fast / Cinematic | Balanced |
-| Pointer Approval | Allow 2 Min / Confirm Every Action | Allow 2 Min |
-| Full Screen & App Control | Skip approvals for screen/app control | **Off** |
-| Proactive Watchdog | EVE speaks up on its own | — |
-| Touch Bridge | Let local AI tools use EVE's eyes | **Off** |
-| Launch at Login | Start with Windows | — |
-| Instructions | View/add standing rules | — |
-| Reminders | View reminders | — |
-| Calendar ICS URL | Sync Google/Outlook calendar | — |
-| Email address / App Password | Gmail connection | — |
-| Image Provider, Aspect Ratio, HF Space preset, Horde model, Cloudflare model, LoRA, steps | Image generation | Auto, 1:1 |
-| Hugging Face token, AI Horde key, Cloudflare Account ID & API token | Image service keys | — |
-
-<p align="center"><img src="images/config-window.jpg" alt="EVE Config window" width="480" /></p>
-
+| **Offline Voice (STT) & Global Dictation** | Model + download/delete button | Parakeet V3 (~470 MB) or Whisper Base EN (~150 MB). Badge shows **READY (OFFLINE)** when installed |
+| | Global Dictation Hotkey | Enables `Ctrl+Alt+D` speech-to-text into any app |
+| **Gemini Neural Core** | API key box · **SAVE KEY** · **CLEAR** | Stores your Gemini key encrypted (badge: **KEY SAVED (ENCRYPTED)**) |
+| | Model · **GET FREE KEY ↗** · Presets | Pick the Gemini model, or click a preset (`gemini-3.5-flash-lite` fastest, `gemini-3.1-flash-lite`, `gemini-flash-lite-latest`) |
+| **Voice — Neural TTS** | Voice · Pace slider · **▶ TEST** | EVE's speaking voice and speed (default Aria, 1.0×) |
+| **Gemini Live Voice** | On/off · Live Voice | Real-time conversation you can interrupt (Aoede, Kore, Puck, Charon, Fenrir) |
+| **Permanent Instructions** | Text box · **+ SAVE** · list | Standing rules EVE always follows |
+| **Proactive System Watchdog** | On/off | Spoken alerts for battery, RAM, CPU and events |
+| | .ics calendar URL · **SYNC** | Sync your Google/Outlook calendar |
+| **Gmail (IMAP + App Password)** | Address · App Password · **SAVE** · **TEST** | Email access (shows **GMAIL READY ✓**) |
+| **Reminders** | List | Your saved reminders |
+| **HUD Layout** | **✥ EDIT LAYOUT** · **RESET** | Move and resize every panel and the orb anywhere; saved automatically. Reset restores the default |
+| **Focus Orb (Fullscreen)** | Style · Form | Orb look in Focus Mode (e.g. Particle Matrix + Spiky Ferrofluid Crown). Changes apply instantly |
+| **Voice Wake Word & Assistant Name** | Name · **SET NAME** · name chips · **HANDS-FREE WAKE** | Rename EVE (quick picks: Jarvis, Friday, Edith, Nova, Ultron). The name is the wake word. Hands-free wake turns listening for it on/off |
+| **Atmospheric Telemetry** | °C / °F · city search · **SEARCH** | Weather units and location |
+| **Desktop Integration** | Start EVE automatically with Windows | Launch at login |
+| | PIN ONLY EVE | Pinning turns EVE into the top-screen Notch Pet instead of the full HUD |
+| | CINEMA NAP | Notch hides during video (YouTube, Netflix, VLC…) and springs back when you move the mouse. Music apps never trigger it |
+| | **QUIT HUD** | Closes EVE |
+| **HUD Surface Theme** | Overlay · Dark · Light · Liquid Glass | HUD appearance |
+| **AI Engine (voice-switchable)** | Provider · Local model | Cloud — Gemini or Local (Ollama: qwen2.5:3b recommended, llama3.2:1b, qwen2.5:1.5b) |
+| **Image Generation (background)** | Provider · HF Space preset · Horde model · LoRA · aspect ratio · Cloudflare model | Which service/model creates images (Auto, Cloudflare FLUX, AI Horde, HF Space) and the shape (1:1, 16:9, 9:16, 4:3, 3:4) |
+| | HF token **HF** · Horde key **HORDE** · CF Account ID + API token **CF** | Optional keys, saved encrypted (a ✓ shows when set) |
+| **EVE Tethered Pointer** | **▶ TEST** | Watch the knot fly around |
+| | Show tethered knot pointer | Turns the EVE Pointer on |
+| | Full Screen & App Control | Skip approvals for clicks/apps; still asks before modify/delete (**off by default**) |
+| | Enable Local MCP Server & Bridge (127.0.0.1:8765) | Touch Bridge for other local AI tools; **restart EVE** after changing (**off by default**) |
+| | Pace | Balanced / Fast / Cinematic |
+| | Control | Pointer approval: Ask once + Allow 2 Min (recommended) or Confirm Every Action |
+| **Automations — Trigger / Action** | App · action · URL · browser · **SAVE RULE** | "When this app opens → open this site" (see 7.2) |
 ## 8.2 Keyboard shortcuts
 
 | Shortcut | Action |
