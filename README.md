@@ -16,6 +16,8 @@
 
 ---
 
+> 🌐 **Website:** **[kp2001ca-sys.github.io/EVE-releases](https://kp2001ca-sys.github.io/EVE-releases/)** — interactive 3D showcase, 57-tool explorer & direct download.
+
 > 📖 **New to EVE?** Read the full **[User Guide](docs/USER_GUIDE.md)** — every feature explained with examples.
 
 ## Quick Install (Windows 10 / 11 x64)

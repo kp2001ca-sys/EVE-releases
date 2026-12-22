@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVE — Spatial AI Desktop HUD for Windows</title>
+  <meta name="description" content="AI-powered Windows desktop HUD, top-screen notch companion, cursor-independent pointer, 57 native tools, local MCP server, and 100% offline Ollama + Parakeet voice." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN (zero-build static site for GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+</head>
+<body class="bg-black text-[#f5f5f7] selection:bg-cyan-500/30 selection:text-white">
+
+  <!-- Sticky Glass Navigation -->
+  <header class="nav-glass fixed top-0 inset-x-0 z-50">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 text-white no-underline">
+        <img src="assets/logo.png" alt="EVE Logo" class="w-8 h-8 rounded-lg object-contain" />
+        <span class="font-semibold tracking-tight text-base">EVE</span>
+        <span class="hidden sm:inline-block mono text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-zinc-300">WINDOWS HUD</span>
+      </a>
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-sm text-zinc-400">
+        <a href="#modes" class="hover:text-white transition-colors">Modes</a>
+        <a href="#pointer" class="hover:text-white transition-colors">Pointer</a>
+        <a href="#ai-engine" class="hover:text-white transition-colors">AI Engine</a>
+        <a href="#tools" class="hover:text-white transition-colors">57 Tools</a>
+        <a href="#mcp" class="hover:text-white transition-colors">MCP</a>
+        <a href="#security" class="hover:text-white transition-colors">Security</a>
+      </nav>
+      <a href="https://github.com/kp2001ca-sys/EVE-releases/releases/latest" data-download-btn class="btn-primary !min-h-[36px] !px-4 !text-xs">
+        Download
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO: Interactive Three.js 3D EVE Orb -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 pb-16 overflow-hidden">
+      <canvas id="eve-orb-canvas" aria-hidden="true"></canvas>
+      <div class="hero-radial-vignette absolute inset-0 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-5 text-center">
+        <div class="hero-reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-black/50 backdrop-blur-md text-xs text-zinc-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="mono" data-release-version>v1.2.9 · Windows 10/11 x64</span>
+        </div>
+
+        <h1 class="hero-reveal display-hero text-white">
+          Your desktop,<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-200 to-sky-400">alive.</span>
+        </h1>
+
+        <p class="hero-reveal mt-6 max-w-2xl mx-auto text-lg sm:text-xl text-zinc-300 font-light leading-relaxed">
+          EVE is a spatial AI HUD overlay for Windows. 57 native desktop tools, a cursor-independent pointer, a local MCP server for your coding agents, and sub-second Gemini Live or 100% offline Ollama.
+        </p>
+
+        <div class="hero-reveal mt-9 flex flex-wrap items-center justify-center gap-3.5">
+          <a href="https://github.com/kp2001ca-sys/EVE-releases/releases/latest" data-download-btn class="btn-primary">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Download for Windows
+          </a>
+          <a href="https://github.com/kp2001ca-sys/EVE-releases/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            Read User Guide
+          </a>
+        </div>
+
+        <!-- Interactive 3D Orb Style Switcher -->
+        <div class="hero-reveal mt-10 inline-flex items-center gap-1 p-1 rounded-full border border-white/10 bg-black/60 backdrop-blur-md" role="group" aria-label="3D Orb Style">
+          <button type="button" class="orb-pill is-active" data-orb-mode="particles">Particle Matrix</button>
+          <button type="button" class="orb-pill" data-orb-mode="ferro">Obsidian Ferrofluid</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PINNED SCROLL CHAPTER: Four Spatial Desktop Modes -->
+    <section id="modes" class="relative py-24 lg:py-0 border-t border-white/10 bg-[#050608]">
+      <div id="modes-pin" class="max-w-6xl mx-auto px-5 lg:min-h-screen flex flex-col justify-center py-12">
+        <div class="mb-10">
+          <p class="mono text-xs uppercase tracking-[0.2em] text-cyan-400">Spatial Architecture</p>
+          <h2 class="display-section mt-2 text-white">Four layers. Zero focus theft.</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <!-- Left: 4 Scroll Steps -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="mode-step is-active" data-mode-index="0">
+              <div class="mono text-xs text-cyan-400">01 · WALLPAPER LAYER</div>
+              <h3 class="text-xl font-semibold text-white mt-1">Behind every window</h3>
+              <p class="text-sm text-zinc-400 mt-1">Lives directly above your Windows wallpaper with live CPU, RAM, GPU telemetry and weather. Press <span class="mono text-zinc-200">Ctrl+Alt+H</span> anytime.</p>
+            </div>
+            <div class="mode-step" data-mode-index="1">
+              <div class="mono text-xs text-cyan-400">02 · FULL HUD PIN</div>
+              <h3 class="text-xl font-semibold text-white mt-1">Click-through always-on-top</h3>
+              <p class="text-sm text-zinc-400 mt-1">Pins the full HUD with Liquid Glass, Dark, Overlay, or Light themes. Empty areas pass clicks straight through to your apps.</p>
+            </div>
+            <div class="mode-step" data-mode-index="2">
+              <div class="mono text-xs text-cyan-400">03 · NOTCH PET MODE</div>
+              <h3 class="text-xl font-semibold text-white mt-1">Hardware-style top notch</h3>
+              <p class="text-sm text-zinc-400 mt-1">Compact top-screen companion with expressive eyes, media controls, file drop, and <strong class="text-zinc-200">Cinema Nap</strong> that tucks away during videos.</p>
+            </div>
+            <div class="mode-step" data-mode-index="3">
+              <div class="mono text-xs text-cyan-400">04 · FOCUS MODE</div>
+              <h3 class="text-xl font-semibold text-white mt-1">Just the orb</h3>
+              <p class="text-sm text-zinc-400 mt-1">Fullscreen distraction-free voice mode with Particle Matrix or Spiky Ferrofluid Crown forms.</p>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Visual Stage -->
+          <div class="lg:col-span-7">
+            <div class="mock-desktop" aria-label="EVE spatial modes preview">
+              <!-- Layer 0: Wallpaper -->
+              <div class="mock-layer is-active p-6 flex flex-col justify-between">
+                <div class="flex justify-between items-start">
+                  <div class="rounded-xl border border-cyan-400/20 bg-black/50 px-3.5 py-2.5 mono text-[11px] text-cyan-300">
+                    <div>CPU 14% · GPU 22%</div>
+                    <div class="text-zinc-400 mt-0.5">RAM 11.4 / 32 GB</div>
+                  </div>
+                  <div class="rounded-xl border border-white/10 bg-black/50 px-3.5 py-2.5 mono text-[11px] text-zinc-300">
+                    19°C · CLEAR
+                  </div>
+                </div>
+                <div class="self-center w-24 h-24 rounded-full bg-gradient-to-tr from-cyan-500/40 to-sky-300/60 blur-[1px] ring-1 ring-cyan-300/40 shadow-[0_0_60px_rgba(0,216,255,0.35)]"></div>
+                <div class="rounded-xl border border-white/15 bg-zinc-900/90 p-3 text-xs text-zinc-400 flex items-center justify-between">
+                  <span>Active App Window (VS Code) sits cleanly in front</span>
+                  <span class="mono text-cyan-400">SWP_NOACTIVATE</span>
+                </div>
+              </div>
+
+              <!-- Layer 1: Full HUD Pin -->
+              <div class="mock-layer p-6 flex flex-col justify-between bg-cyan-950/10">
+                <div class="grid grid-cols-3 gap-3">
+                  <div class="rounded-xl border border-cyan-400/35 bg-black/70 p-3 mono text-[11px] text-cyan-200">TELEMETRY<br /><span class="text-white text-sm font-semibold">60 FPS</span></div>
+                  <div class="rounded-xl border border-cyan-400/35 bg-black/70 p-3 mono text-[11px] text-cyan-200">HOLO SHARD<br /><span class="text-white text-sm font-semibold">LIVE</span></div>
+                  <div class="rounded-xl border border-cyan-400/35 bg-black/70 p-3 mono text-[11px] text-cyan-200">LAUNCHER<br /><span class="text-white text-sm font-semibold">PINNED</span></div>
+                </div>
+                <div class="self-center text-center">
+                  <div class="w-28 h-28 mx-auto rounded-full bg-gradient-to-tr from-sky-500/50 to-cyan-200/70 ring-2 ring-cyan-300/60 shadow-[0_0_80px_rgba(0,216,255,0.5)]"></div>
+                  <div class="mt-3 mono text-xs text-cyan-300">CLICK-THROUGH OVERLAY ACTIVE</div>
+                </div>
+                <div class="rounded-full border border-cyan-400/30 bg-black/80 px-4 py-2 text-xs text-zinc-200 flex justify-between">
+                  <span>Ask EVE anything or drop a file...</span>
+                  <span class="mono text-cyan-400">Ctrl+Alt+G</span>
+                </div>
+              </div>
+
+              <!-- Layer 2: Notch Pet -->
+              <div class="mock-layer p-6 flex flex-col items-center justify-between">
+                <div class="w-64 h-12 rounded-b-3xl bg-black border-x border-b border-cyan-400/40 shadow-[0_10px_40px_rgba(0,216,255,0.25)] flex items-center justify-center gap-6">
+                  <span class="w-3 h-3 rounded-full bg-cyan-300 shadow-[0_0_12px_#00d8ff]"></span>
+                  <span class="mono text-[10px] text-zinc-400">EVE NOTCH</span>
+                  <span class="w-3 h-3 rounded-full bg-cyan-300 shadow-[0_0_12px_#00d8ff]"></span>
+                </div>
+                <div class="text-center max-w-sm">
+                  <div class="mono text-xs text-cyan-400">CINEMA NAP ENABLED</div>
+                  <p class="text-sm text-zinc-300 mt-2">Auto-hides during YouTube, Netflix & VLC playback. Springs back on mouse move. Music apps never trigger it.</p>
+                </div>
+                <div class="w-full h-1 rounded-full bg-white/10"></div>
+              </div>
+
+              <!-- Layer 3: Focus Mode -->
+              <div class="mock-layer p-6 flex flex-col items-center justify-center bg-black">
+                <div class="w-40 h-40 rounded-full bg-gradient-to-b from-zinc-700 via-black to-cyan-950 ring-1 ring-cyan-400/40 shadow-[0_0_100px_rgba(41,151,255,0.4)]"></div>
+                <div class="mt-5 mono text-xs text-zinc-400">FOCUS MODE · SPIKY FERROFLUID CROWN</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TETHERED KNOT POINTER & LIVE ANNOTATIONS -->
+    <section id="pointer" class="py-28 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="reveal-up max-w-3xl">
+          <p class="mono text-xs uppercase tracking-[0.2em] text-cyan-400">Vision & Precision Control</p>
+          <h2 class="display-section mt-2 text-white">Your mouse stays yours.</h2>
+          <p class="mt-4 text-zinc-400 text-lg leading-relaxed">
+            EVE uses a 3-stage locator (<span class="text-zinc-200">Set-of-Marks</span> → <span class="text-zinc-200">Win32/Chrome UIA</span> → <span class="text-zinc-200">WinRT Native OCR</span>) across mixed-DPI multi-monitor setups. Its visible tethered knot flies to buttons, draws live click-through arrows without clicking, and invokes native controls without hijacking your cursor.
+          </p>
+        </div>
+
+        <div class="reveal-up pointer-demo mt-12 hw-tile p-6 sm:p-10 relative overflow-hidden">
+          <div class="grid md:grid-cols-3 gap-6 relative z-10">
+            <div class="rounded-2xl border border-white/10 bg-black/50 p-5">
+              <div class="mono text-xs text-cyan-400">STAGE 1 · SET-OF-MARKS</div>
+              <h3 class="text-base font-semibold text-white mt-2">Instant [#1..#N] tagging</h3>
+              <p class="text-sm text-zinc-400 mt-1.5">Captures 2560px screenshots with numbered interactive badges for sub-5ms highlight & click targeting.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-black/50 p-5">
+              <div class="mono text-xs text-cyan-400">STAGE 2 · UI AUTOMATION</div>
+              <h3 class="text-base font-semibold text-white mt-2">Cursor-free native invoke</h3>
+              <p class="text-sm text-zinc-400 mt-1.5">Wakes Chromium/Electron accessibility trees and taskbar controls (<span class="mono text-xs">Shell_TrayWnd</span>) with zero cursor movement.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-black/50 p-5">
+              <div class="mono text-xs text-cyan-400">STAGE 3 · LIVE ANNOTATIONS</div>
+              <h3 class="text-base font-semibold text-white mt-2">Curved arrows & boxes</h3>
+              <p class="text-sm text-zinc-400 mt-1.5">Ask <em>"Show me the Settings button"</em> to draw a glowing box + curved arrow directly on your desktop without clicking.</p>
+            </div>
+          </div>
+
+          <!-- Animated SVG Tethered Rope Illustration -->
+          <svg class="w-full h-24 mt-8" viewBox="0 0 800 96" fill="none" aria-hidden="true">
+            <circle cx="48" cy="48" r="16" fill="#00d8ff" fill-opacity="0.2" stroke="#00d8ff" stroke-width="2" />
+            <circle cx="48" cy="48" r="5" fill="#00d8ff" />
+            <path class="rope-path" d="M 64 48 C 220 10, 480 90, 710 48" stroke="url(#ropeGrad)" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="716" y="28" width="68" height="40" rx="10" stroke="#2997ff" stroke-width="2" fill="#2997ff" fill-opacity="0.12" />
+            <text x="750" y="52" text-anchor="middle" fill="#e2f1ff" font-family="JetBrains Mono" font-size="11">CLICK</text>
+            <defs>
+              <linearGradient id="ropeGrad" x1="64" y1="48" x2="710" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00d8ff" />
+                <stop offset="1" stop-color="#2997ff" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DUAL-BRAIN AI & FULL-SESSION MEMORY -->
+    <section id="ai-engine" class="py-28 border-t border-white/10 bg-[#050608]">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="reveal-up max-w-3xl">
+          <p class="mono text-xs uppercase tracking-[0.2em] text-cyan-400">Hybrid Intelligence</p>
+          <h2 class="display-section mt-2 text-white">Cloud speed. Local privacy. One memory.</h2>
+          <p class="mt-4 text-zinc-400 text-lg">Switch between Gemini and local Ollama by voice anytime. Unified full-session memory keeps up to 500 turns synced across Live Voice reconnects, REST, and offline mode.</p>
+        </div>
+
+        <div class="reveal-up mt-12 grid md:grid-cols-2 gap-6">
+          <div class="hw-tile p-8">
+            <div class="mono text-xs text-sky-400">CLOUD ENGINE · &lt;1s REAL-TIME</div>
+            <h3 class="text-2xl font-semibold text-white mt-2">Gemini Live &amp; Flash-Lite</h3>
+            <ul class="mt-5 space-y-3 text-sm text-zinc-300">
+              <li class="flex gap-2.5"><span class="text-cyan-400">→</span> Real-time WebSocket voice with natural barge-in (Aoede, Kore, Puck, Charon, Fenrir)</li>
+              <li class="flex gap-2.5"><span class="text-cyan-400">→</span> ReAct multi-round tool loop with 4096-token output budget</li>
+              <li class="flex gap-2.5"><span class="text-cyan-400">→</span> Live web search (DuckDuckGo Lite + Wikipedia fallback)</li>
+            </ul>
+          </div>
+
+          <div class="hw-tile p-8">
+            <div class="mono text-xs text-emerald-400">100% OFFLINE ENGINE · ZERO CLOUD</div>
+            <h3 class="text-2xl font-semibold text-white mt-2">Local Ollama + Parakeet STT</h3>
+            <ul class="mt-5 space-y-3 text-sm text-zinc-300">
+              <li class="flex gap-2.5"><span class="text-emerald-400">→</span> Runs <span class="mono text-zinc-100">qwen2.5:3b</span>, <span class="mono text-zinc-100">llama3.2:1b</span>, or <span class="mono text-zinc-100">qwen2.5:1.5b</span> locally with tool calling</li>
+              <li class="flex gap-2.5"><span class="text-emerald-400">→</span> Built-in Parakeet V3 / Whisper Base EN offline speech recognition</li>
+              <li class="flex gap-2.5"><span class="text-emerald-400">→</span> Press <span class="mono text-zinc-100">Ctrl+Alt+D</span> for instant offline dictation into any Windows app</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 57 TOOLS EXPLORER + LOCAL MCP SERVER -->
+    <section id="tools" class="py-28 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p class="mono text-xs uppercase tracking-[0.2em] text-cyan-400">Native Capabilities</p>
+            <h2 class="display-section mt-2 text-white">57 tools built in.</h2>
+          </div>
+          <span id="tool-count" class="mono text-sm text-zinc-400">57 tools</span>
+        </div>
+
+        <div class="reveal-up mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Tool categories">
+          <button type="button" class="filter-chip is-active" data-tool-filter="all">All</button>
+          <button type="button" class="filter-chip" data-tool-filter="screen">Screen &amp; Pointer</button>
+          <button type="button" class="filter-chip" data-tool-filter="files">Files</button>
+          <button type="button" class="filter-chip" data-tool-filter="apps">Apps &amp; Web</button>
+          <button type="button" class="filter-chip" data-tool-filter="productivity">Email, Calendar &amp; Timers</button>
+          <button type="button" class="filter-chip" data-tool-filter="memory">Memory &amp; Routines</button>
+          <button type="button" class="filter-chip" data-tool-filter="ai">AI &amp; Media</button>
+        </div>
+
+        <div id="tool-grid" class="reveal-up mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[440px] overflow-y-auto pr-1"></div>
+
+        <!-- Local MCP Server -->
+        <div id="mcp" class="reveal-up mt-16 hw-tile p-7 sm:p-10">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6">
+              <div class="mono text-xs text-cyan-400">MODEL CONTEXT PROTOCOL · LOOPBACK ONLY</div>
+              <h3 class="text-2xl sm:text-3xl font-semibold text-white mt-2">Give your coding agents EVE’s eyes.</h3>
+              <p class="text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed">
+                Enable <strong class="text-zinc-200">Local MCP Server &amp; Bridge</strong> (<span class="mono text-xs text-zinc-200">127.0.0.1:8765</span>) in Config to expose EVE’s <span class="mono text-xs">/observe</span>, <span class="mono text-xs">/locate</span>, and <span class="mono text-xs">/annotate</span> endpoints over stdio MCP to Claude Code, Cursor, or Antigravity — read-only and bearer-token authenticated.
+              </p>
+            </div>
+            <div class="lg:col-span-6">
+              <div class="rounded-2xl border border-white/15 bg-black p-4">
+                <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/10">
+                  <span class="mono text-[11px] text-zinc-400">mcp_config.json</span>
+                  <button id="copy-mcp-btn" type="button" class="mono text-[11px] px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-zinc-200 cursor-pointer transition-colors">
+                    Copy JSON
+                  </button>
+                </div>
+                <pre id="mcp-json-code" class="mono text-xs text-cyan-200 overflow-x-auto leading-relaxed">{
+  "mcpServers": {
+    "eve": {
+      "command": "node",
+      "args": ["C:\\Users\\YOU\\AppData\\Local\\Programs\\EVE\\resources\\app.asar.unpacked\\src\\mcp\\server.js"]
+    }
+  }
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECURITY, PRIVACY & CONFIG PREVIEW -->
+    <section id="security" class="py-28 border-t border-white/10 bg-[#050608]">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="reveal-up max-w-3xl">
+          <p class="mono text-xs uppercase tracking-[0.2em] text-cyan-400">Hardened by Default</p>
+          <h2 class="display-section mt-2 text-white">Built for trust.</h2>
+        </div>
+
+        <div class="reveal-up mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="hw-tile p-5">
+            <div class="mono text-xs text-cyan-400">WINDOWS DPAPI</div>
+            <h3 class="text-base font-semibold text-white mt-2">Fail-closed secrets</h3>
+            <p class="text-xs text-zinc-400 mt-1.5">API keys and Gmail App Passwords are encrypted via Windows DPAPI; plaintext fallback is refused.</p>
+          </div>
+          <div class="hw-tile p-5">
+            <div class="mono text-xs text-cyan-400">ELECTRON FUSES</div>
+            <h3 class="text-base font-semibold text-white mt-2">Locked runtime</h3>
+            <p class="text-xs text-zinc-400 mt-1.5">ASAR integrity validation, cookie encryption, and disabled <span class="mono">RunAsNode</span> / CLI inspect flags.</p>
+          </div>
+          <div class="hw-tile p-5">
+            <div class="mono text-xs text-cyan-400">APPROVAL GUARDRAILS</div>
+            <h3 class="text-base font-semibold text-white mt-2">Full Screen Access</h3>
+            <p class="text-xs text-zinc-400 mt-1.5">Opt-in autonomous clicking &amp; app control while always gating file edits, moves, and deletes.</p>
+          </div>
+          <div class="hw-tile p-5">
+            <div class="mono text-xs text-cyan-400">EMERGENCY ABORT</div>
+            <h3 class="text-base font-semibold text-white mt-2">Ctrl + Alt + Esc</h3>
+            <p class="text-xs text-zinc-400 mt-1.5">Instantly halts pointer automation, releases mouse/keyboard, and double-Esc stops voice listening.</p>
+          </div>
+        </div>
+
+        <!-- Config Window Screenshots -->
+        <div class="reveal-up mt-14">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold text-white">Inside SYS.CONFIG</h3>
+            <span class="mono text-xs text-zinc-400">Every control in one glass panel</span>
+          </div>
+          <div class="grid md:grid-cols-3 gap-4">
+            <img src="assets/config-window.jpg" alt="EVE Config — Offline Voice, Gemini Live, TTS, Gmail" loading="lazy" class="rounded-2xl border border-white/10 w-full object-cover" />
+            <img src="assets/config-window-2.jpg" alt="EVE Config — HUD Layout, Focus Orb, Wake Word, Cinema Nap" loading="lazy" class="rounded-2xl border border-white/10 w-full object-cover" />
+            <img src="assets/config-window-3.png" alt="EVE Config — AI Engine, Image Gen, Tethered Pointer, Automations" loading="lazy" class="rounded-2xl border border-white/10 w-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FINAL DOWNLOAD BAND -->
+    <section class="py-28 border-t border-white/10 text-center">
+      <div class="reveal-up max-w-2xl mx-auto px-5">
+        <img src="assets/logo.png" alt="EVE" class="w-16 h-16 mx-auto mb-6 object-contain" />
+        <h2 class="display-section text-white">Ready for your desktop.</h2>
+        <p class="mt-4 text-zinc-400 text-base">
+          Free for Windows 10 &amp; 11 (x64). Installs in seconds and updates itself automatically in the background.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <a href="https://github.com/kp2001ca-sys/EVE-releases/releases/latest" data-download-btn class="btn-primary">
+            Download Latest Installer
+          </a>
+          <a href="https://github.com/kp2001ca-sys/EVE-releases/releases" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            All Releases
+          </a>
+        </div>
+        <p class="mt-5 text-xs text-zinc-500">
+          Unsigned community release: if Windows SmartScreen appears, click <span class="text-zinc-300">More info → Run anyway</span>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-10 text-center text-xs text-zinc-500">
+    <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span>© Krupesh. EVE Desktop HUD.</span>
+      <div class="flex items-center gap-6">
+        <a href="https://github.com/kp2001ca-sys/EVE-releases/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition-colors">User Guide</a>
+        <a href="https://github.com/kp2001ca-sys/EVE-releases/releases/latest" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition-colors">Releases</a>
+        <a href="#top" class="hover:text-zinc-200 transition-colors">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
